@@ -10,7 +10,6 @@ import AssemblyVideoPlayer from './components/AssemblyVideoPlayer';
 import Testimonials from './components/Testimonials';
 import CheckoutModal from './components/CheckoutModal';
 import BookletCarousel from './components/BookletCarousel';
-import UpsellPopup from './components/UpsellPopup';
 import { Product } from './types';
 
 // Image constants with exact active paths
@@ -30,8 +29,8 @@ const productsList: Product[] = [
     name: 'Librito de Oraciones (Vitalicio)',
     badge: 'Acceso Vitalicio',
     imageUrl: 'https://iili.io/CUEAZSn.md.jpg',
-    price: 10.00,
-    originalPrice: 27.00,
+    price: 7.00,
+    originalPrice: 19.00,
     description: 'Acceso vitalicio al librito principal de oraciones ilustradas.',
     features: [
       'Librito de Oraciones Católicas (Principal)',
@@ -39,7 +38,7 @@ const productsList: Product[] = [
       'PDFs listos para impresión A4 de alta definición'
     ],
     ctaText: 'Quiero el Material Básico',
-    checkoutUrl: 'https://pay.wiapy.com/ExTcnROdnW9'
+    checkoutUrl: 'https://pay.hotmart.com/J106560699Q?bid=1786985879514'
   },
   {
     id: 'completo',
@@ -110,6 +109,7 @@ function HeroCTALimitedOffer({ onCTAClick }: { onCTAClick: () => void }) {
 
       {/* Hero big pink cta button exact to styling */}
       <button
+        type="button"
         onClick={() => onCTAClick()}
         className="w-full bg-[#e5007d] hover:bg-[#c40068] active:scale-97 text-white font-heading rounded-[2rem] sm:rounded-[2.5rem] py-4 px-2 xs:px-4 shadow-[0_12px_28px_rgba(229,0,125,0.28)] hover:shadow-[0_14px_32px_rgba(229,0,125,0.35)] transition-all duration-200 cursor-pointer text-center relative overflow-hidden group mb-4.5 animate-pulse-cta"
       >
@@ -153,12 +153,13 @@ function SectionCTA({
   return (
     <div className="flex flex-col items-center w-full max-w-sm sm:max-w-md mx-auto px-4 sm:px-0 mt-6 mb-2">
       <button
+        type="button"
         onClick={() => onCTAClick()}
         className="w-full bg-[#e5007d] hover:bg-[#c40068] active:scale-97 text-white font-heading rounded-[2rem] sm:rounded-[2.5rem] py-4 px-2 xs:px-4 shadow-[0_12px_28px_rgba(229,0,125,0.28)] hover:shadow-[0_14px_32px_rgba(229,0,125,0.35)] transition-all duration-200 cursor-pointer text-center relative overflow-hidden group animate-pulse-cta"
       >
         <div className="flex flex-col items-center justify-center leading-tight">
           <span className="text-[13px] xs:text-base sm:text-lg font-black uppercase tracking-tight flex items-center justify-center gap-1 sm:gap-1.5 font-heading whitespace-nowrap">
-            Quiero este material agora <ChevronRight className="w-4 h-4 sm:w-5 sm:h-5 stroke-[3] flex-shrink-0" />
+            Quiero este material ahora <ChevronRight className="w-4 h-4 sm:w-5 sm:h-5 stroke-[3] flex-shrink-0" />
           </span>
           <span className="text-[9.5px] sm:text-[10px] font-bold tracking-widest uppercase text-pink-100 mt-1 opacity-90 whitespace-nowrap">
             Acceso vitalicio e inmediato
@@ -172,7 +173,6 @@ function SectionCTA({
 export default function App() {
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
   const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
-  const [showUpsellPopup, setShowUpsellPopup] = useState(false);
   const [showStickyBtn, setShowStickyBtn] = useState(false);
   const [openGuaranteeFaq, setOpenGuaranteeFaq] = useState<number | null>(null);
 
@@ -209,42 +209,6 @@ export default function App() {
     };
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  // Protection against downloading images, right click, drag & drop, and inspect shortcuts
-  useEffect(() => {
-    const preventContextMenu = (e: MouseEvent) => {
-      e.preventDefault();
-      return false;
-    };
-
-    const preventDragStart = (e: DragEvent) => {
-      e.preventDefault();
-      return false;
-    };
-
-    const preventKeyShortcuts = (e: KeyboardEvent) => {
-      // Prevent Ctrl+S, Cmd+S, Ctrl+U, Cmd+U, F12, Ctrl+Shift+I, Cmd+Option+I, Ctrl+Shift+C
-      if (
-        (e.ctrlKey || e.metaKey) && 
-        ['s', 'S', 'u', 'U', 'i', 'I', 'c', 'C', 'p', 'P'].includes(e.key)
-      ) {
-        e.preventDefault();
-      }
-      if (e.key === 'F12') {
-        e.preventDefault();
-      }
-    };
-
-    document.addEventListener('contextmenu', preventContextMenu);
-    document.addEventListener('dragstart', preventDragStart);
-    document.addEventListener('keydown', preventKeyShortcuts);
-
-    return () => {
-      document.removeEventListener('contextmenu', preventContextMenu);
-      document.removeEventListener('dragstart', preventDragStart);
-      document.removeEventListener('keydown', preventKeyShortcuts);
-    };
   }, []);
 
   const trackInitiateCheckoutEvent = (prod: Product) => {
@@ -487,13 +451,9 @@ export default function App() {
   };
 
   const triggerCheckout = (prod: Product) => {
-    if (prod.id === 'basico') {
-      setShowUpsellPopup(true);
-      return;
-    }
     trackInitiateCheckoutEvent(prod);
     if (prod.checkoutUrl) {
-      executeCheckoutRedirect(prod.checkoutUrl);
+      executeCheckoutRedirect(prod.checkoutUrl, prod);
     } else {
       setSelectedProduct(prod);
       setIsCheckoutOpen(true);
@@ -552,14 +512,11 @@ export default function App() {
             <div className="absolute top-10 -right-16 w-40 h-20 bg-white/60 rounded-full blur-md opacity-80"></div>
 
             {/* Core Display Headline */}
-            <h1 className="text-[28px] sm:text-[32px] font-black font-heading text-sky-pastel-950 leading-[1.25] tracking-tight max-w-md mx-auto my-5 text-center px-1">
-              Enseña a tu hijo a rezar con amor y <span className="text-pink-500 inline-block">sin pantallas</span>
+            <h1 className="text-[28px] sm:text-[34px] font-black font-heading text-stone-900 leading-[1.2] tracking-tight max-w-md mx-auto my-4 text-center px-1">
+              Librito de Oraciones<br />
+              Católicas<br />
+              <span className="text-[#e5007d] inline-block">Listas para Imprimir</span>
             </h1>
-
-            {/* Soft, convincing subheadline */}
-            <p className="text-sm sm:text-base text-stone-600 font-sans mt-4 leading-relaxed max-w-lg mx-auto select-none">
-              Librito digital de oraciones católicas ilustradas listas para imprimir en casa.
-            </p>
 
           </header>
 
@@ -638,7 +595,7 @@ export default function App() {
               {/* Bonus 1 */}
               <div className="bg-white rounded-[2.5rem] p-6 sm:p-8 flex flex-col items-center text-center relative overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.08)] hover:scale-[1.01] transition-transform duration-300 group border border-sky-pastel-100/30">
                 {/* Book Cover Container - non-cropped as requested */}
-                <div className="w-full h-64 sm:h-72 select-none flex items-center justify-center mb-6">
+                <div className="w-full h-64 sm:h-72 flex items-center justify-center mb-6">
                   <img 
                     src={BONUS_MISSA_PATH} 
                     alt="La Santa Misa Explicada para Niños" 
@@ -648,14 +605,14 @@ export default function App() {
                 </div>
 
                 {/* Yellow Title Badge */}
-                <div className="w-full bg-[#fdee21] px-5 py-2.5 rounded-full text-center shadow-3xs mb-4 select-none">
+                <div className="w-full bg-[#fdee21] px-5 py-2.5 rounded-full text-center shadow-3xs mb-4">
                   <span className="text-stone-900 font-extrabold text-sm sm:text-base tracking-tight uppercase font-heading">
                     La Santa Misa Explicada
                   </span>
                 </div>
 
                 {/* Dotted Divider */}
-                <div className="text-stone-400 tracking-[0.4em] text-[13px] font-bold mb-4 select-none text-center">
+                <div className="text-stone-400 tracking-[0.4em] text-[13px] font-bold mb-4 text-center">
                   •••••••••••••
                 </div>
 
@@ -665,9 +622,9 @@ export default function App() {
                 </p>
 
                 {/* Bottom Value Capsule */}
-                <div className="border border-emerald-500/75 bg-emerald-50/20 rounded-full py-2.5 px-6 flex items-center justify-center text-xs sm:text-sm select-none w-full max-w-[280px] sm:max-w-[310px] mx-auto mt-auto">
+                <div className="border border-emerald-500/75 bg-emerald-50/20 rounded-full py-2.5 px-6 flex items-center justify-center text-xs sm:text-sm w-full max-w-[280px] sm:max-w-[310px] mx-auto mt-auto">
                   <span className="text-emerald-700 font-extrabold text-center tracking-wide">
-                    Valor: <span className="line-through text-stone-450 font-normal mx-1">$ 29,90</span> GRATIS
+                    Valor: <span className="line-through text-stone-450 font-normal mx-1">$ 14,00</span> GRATIS
                   </span>
                 </div>
               </div>
@@ -675,7 +632,7 @@ export default function App() {
               {/* Bonus 2 */}
               <div className="bg-white rounded-[2.5rem] p-6 sm:p-8 flex flex-col items-center text-center relative overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.08)] hover:scale-[1.01] transition-transform duration-300 group border border-sky-pastel-100/30">
                 {/* Book Cover Container */}
-                <div className="w-full h-64 sm:h-72 select-none flex items-center justify-center mb-6">
+                <div className="w-full h-64 sm:h-72 flex items-center justify-center mb-6">
                   <img 
                     src={BONUS_DEC_PATH} 
                     alt="Los 10 Mandamientos para Niños" 
@@ -685,14 +642,14 @@ export default function App() {
                 </div>
 
                 {/* Yellow Title Badge */}
-                <div className="w-full bg-[#fdee21] px-5 py-2.5 rounded-full text-center shadow-3xs mb-4 select-none">
+                <div className="w-full bg-[#fdee21] px-5 py-2.5 rounded-full text-center shadow-3xs mb-4">
                   <span className="text-stone-900 font-extrabold text-sm sm:text-base tracking-tight uppercase font-heading">
                     Los 10 Mandamientos
                   </span>
                 </div>
 
                 {/* Dotted Divider */}
-                <div className="text-stone-400 tracking-[0.4em] text-[13px] font-bold mb-4 select-none text-center">
+                <div className="text-stone-400 tracking-[0.4em] text-[13px] font-bold mb-4 text-center">
                   •••••••••••••
                 </div>
 
@@ -702,9 +659,9 @@ export default function App() {
                 </p>
 
                 {/* Bottom Value Capsule */}
-                <div className="border border-emerald-500/75 bg-emerald-50/20 rounded-full py-2.5 px-6 flex items-center justify-center text-xs sm:text-sm select-none w-full max-w-[280px] sm:max-w-[310px] mx-auto mt-auto">
+                <div className="border border-emerald-500/75 bg-emerald-50/20 rounded-full py-2.5 px-6 flex items-center justify-center text-xs sm:text-sm w-full max-w-[280px] sm:max-w-[310px] mx-auto mt-auto">
                   <span className="text-emerald-700 font-extrabold text-center tracking-wide">
-                    Valor: <span className="line-through text-stone-450 font-normal mx-1">$ 29,90</span> GRATIS
+                    Valor: <span className="line-through text-stone-450 font-normal mx-1">$ 14,00</span> GRATIS
                   </span>
                 </div>
               </div>
@@ -712,7 +669,7 @@ export default function App() {
               {/* Bonus 3 */}
               <div className="bg-white rounded-[2.5rem] p-6 sm:p-8 flex flex-col items-center text-center relative overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.08)] hover:scale-[1.01] transition-transform duration-300 group border border-sky-pastel-100/30">
                 {/* Book Cover Container */}
-                <div className="w-full h-64 sm:h-72 select-none flex items-center justify-center mb-6">
+                <div className="w-full h-64 sm:h-72 flex items-center justify-center mb-6">
                   <img 
                     src={BONUS_NS_PATH} 
                     alt="¿Quién es Nuestra Señora?" 
@@ -722,14 +679,14 @@ export default function App() {
                 </div>
 
                 {/* Yellow Title Badge */}
-                <div className="w-full bg-[#fdee21] px-5 py-2.5 rounded-full text-center shadow-3xs mb-4 select-none">
+                <div className="w-full bg-[#fdee21] px-5 py-2.5 rounded-full text-center shadow-3xs mb-4">
                   <span className="text-stone-900 font-extrabold text-sm sm:text-base tracking-tight uppercase font-heading">
                     ¿Quién es Nuestra Señora?
                   </span>
                 </div>
 
                 {/* Dotted Divider */}
-                <div className="text-stone-400 tracking-[0.4em] text-[13px] font-bold mb-4 select-none text-center">
+                <div className="text-stone-400 tracking-[0.4em] text-[13px] font-bold mb-4 text-center">
                   •••••••••••••
                 </div>
 
@@ -739,9 +696,9 @@ export default function App() {
                 </p>
 
                 {/* Bottom Value Capsule */}
-                <div className="border border-emerald-500/75 bg-emerald-50/20 rounded-full py-2.5 px-6 flex items-center justify-center text-xs sm:text-sm select-none w-full max-w-[280px] sm:max-w-[310px] mx-auto mt-auto">
+                <div className="border border-emerald-500/75 bg-emerald-50/20 rounded-full py-2.5 px-6 flex items-center justify-center text-xs sm:text-sm w-full max-w-[280px] sm:max-w-[310px] mx-auto mt-auto">
                   <span className="text-emerald-700 font-extrabold text-center tracking-wide">
-                    Valor: <span className="line-through text-stone-450 font-normal mx-1">$ 29,90</span> GRATIS
+                    Valor: <span className="line-through text-stone-450 font-normal mx-1">$ 14,00</span> GRATIS
                   </span>
                 </div>
               </div>
@@ -749,7 +706,7 @@ export default function App() {
               {/* Bonus 4 */}
               <div className="bg-white rounded-[2.5rem] p-6 sm:p-8 flex flex-col items-center text-center relative overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.08)] hover:scale-[1.01] transition-transform duration-300 group border border-sky-pastel-100/30">
                 {/* Book Cover Container */}
-                <div className="w-full h-64 sm:h-72 select-none flex items-center justify-center mb-6">
+                <div className="w-full h-64 sm:h-72 flex items-center justify-center mb-6">
                   <img 
                     src={BONUS_APARECIDA_PATH} 
                     alt="La Historia de la Virgen María" 
@@ -778,7 +735,7 @@ export default function App() {
                 {/* Bottom Value Capsule */}
                 <div className="border border-emerald-500/75 bg-emerald-50/20 rounded-full py-2.5 px-6 flex items-center justify-center text-xs sm:text-sm select-none w-full max-w-[280px] sm:max-w-[310px] mx-auto mt-auto">
                   <span className="text-emerald-700 font-extrabold text-center tracking-wide">
-                    Valor: <span className="line-through text-stone-450 font-normal mx-1">$ 29,90</span> GRATIS
+                    Valor: <span className="line-through text-stone-450 font-normal mx-1">$ 14,00</span> GRATIS
                   </span>
                 </div>
               </div>
@@ -825,7 +782,7 @@ export default function App() {
                       )}
 
                       {/* Mockup */}
-                      <div className="relative select-none flex items-center justify-center mb-6 mt-2">
+                      <div className="relative flex items-center justify-center mb-6 mt-2">
                         <img 
                           src={product.imageUrl} 
                           alt={product.name} 
@@ -872,6 +829,7 @@ export default function App() {
                     {/* Checkout launch trigger */}
                     <div>
                       <button
+                        type="button"
                         onClick={() => triggerCheckout(product)}
                         className={`w-full font-heading font-black text-sm sm:text-base md:text-lg py-4 rounded-full transition-all duration-150 active:scale-97 cursor-pointer flex items-center justify-center gap-2 uppercase tracking-widest whitespace-nowrap ${isPremium ? 'shadow-[0_12px_28px_rgba(0,168,90,0.22)] bg-gradient-to-r from-[#00a85a] to-[#12a364] animate-pulse-premium-button' : 'shadow-[0_12px_28px_rgba(0,168,90,0.22)] bg-gradient-to-r from-[#00a85a] to-[#12a364]'} text-white`}
                       >
@@ -951,7 +909,7 @@ export default function App() {
                   {
                     id: 8,
                     question: "¿Cómo funciona la garantía de 7 días?",
-                    answer: "Es simple y 100% sin burocracia. Si por cualquier motivo dentro de 7 días sientes que el material no cumplió tus expectativas, solo envíanos un mensaje por WhatsApp o e-mail y te devolveremos el 100% de tu dinero investido."
+                    answer: "Es simple y 100% sin burocracia. Si por cualquier motivo dentro de 7 días sientes que el material no cumplió tus expectativas, solo envíanos un mensaje por WhatsApp o e-mail y te devolveremos el 100% de tu dinero invertido."
                   }
                 ].map((faq) => {
                   const isOpen = openGuaranteeFaq === faq.id;
@@ -1004,44 +962,6 @@ export default function App() {
         onClose={() => setIsCheckoutOpen(false)} 
         product={selectedProduct}
       />
-
-      {showUpsellPopup && (
-        <UpsellPopup 
-          onClose={() => setShowUpsellPopup(false)}
-          onAccept={() => {
-            setShowUpsellPopup(false);
-            const upsellProduct: Product = {
-              id: 'upsell-14',
-              name: 'Kit Semilla de Fe Completo + 4 Bonos',
-              badge: 'Oferta Especial',
-              imageUrl: 'https://i.ibb.co/vxpbqP3p/Gemini-Generated-Image-qhbor1qhbor1qhbo-1.png',
-              price: 14.00,
-              originalPrice: 29.00,
-              description: 'El método lúdico definitivo con todos los bonos incluidos.',
-              features: [],
-              ctaText: 'Quiero el Material Completo',
-              checkoutUrl: 'https://pay.hotmart.com/T106617000C?checkoutMode=10'
-            };
-            executeCheckoutRedirect('https://pay.hotmart.com/T106617000C?checkoutMode=10', upsellProduct);
-          }}
-          onDecline={() => {
-            setShowUpsellPopup(false);
-            const basicoProduct = productsList.find(p => p.id === 'basico') || {
-              id: 'basico',
-              name: 'Librito de Oraciones (Vitalicio)',
-              badge: 'Acceso Vitalicio',
-              imageUrl: 'https://iili.io/CUEAZSn.md.jpg',
-              price: 10.00,
-              originalPrice: 27.00,
-              description: 'Acceso vitalicio al librito principal de oraciones ilustradas.',
-              features: [],
-              ctaText: 'Quiero el Material Básico',
-              checkoutUrl: 'https://pay.wiapy.com/ExTcnROdnW9'
-            };
-            executeCheckoutRedirect('https://pay.wiapy.com/ExTcnROdnW9', basicoProduct);
-          }}
-        />
-      )}
 
     </div>
   );

@@ -132,9 +132,9 @@ export default function FAQSection() {
             href="https://wa.me/?text=%C2%A1Hola%21+Tengo+una+duda+sobre+el+Librito+de+Oraciones+Infantil" 
             target="_blank" 
             rel="noreferrer"
-            className="px-3 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold rounded-xl flex-shrink-0 font-heading shadow-xs transition-transform active:scale-95"
+            className="px-3.5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold rounded-xl flex-shrink-0 font-heading shadow-xs transition-transform active:scale-95"
           >
-            Hablar por Whats
+            Hablar por WhatsApp
           </a>
         </div>
 

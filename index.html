@@ -5,6 +5,58 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
     <title>Librito de Oraciones Católicas</title>
 
+    <!-- Global Circular Structure & postMessage Protection -->
+    <script>
+    (function() {
+      var origStringify = JSON.stringify;
+      JSON.stringify = function(val, replacer, space) {
+        var seen = new WeakSet();
+        function safeReplacer(k, v) {
+          if (v !== null && typeof v === 'object') {
+            if (v instanceof Element || v instanceof Node || (v.nodeType && v.nodeName)) {
+              return '[DOM ' + (v.tagName || 'Node') + ']';
+            }
+            if (seen.has(v)) {
+              return '[Circular]';
+            }
+            seen.add(v);
+          }
+          if (typeof replacer === 'function') {
+            return replacer(k, v);
+          }
+          return v;
+        }
+        try {
+          return origStringify(val, typeof replacer === 'function' ? safeReplacer : (Array.isArray(replacer) ? replacer : safeReplacer), space);
+        } catch (e) {
+          try {
+            return origStringify(val, safeReplacer, space);
+          } catch (err) {
+            return '{}';
+          }
+        }
+      };
+
+      var origPostMessage = window.postMessage;
+      window.postMessage = function(msg, target, transfer) {
+        try {
+          if (typeof target === 'string') {
+            return origPostMessage.call(window, msg, target, transfer);
+          }
+          return origPostMessage.call(window, msg, target);
+        } catch (err) {
+          try {
+            var safeMsg = JSON.parse(JSON.stringify(msg));
+            if (typeof target === 'string') {
+              return origPostMessage.call(window, safeMsg, target, transfer);
+            }
+            return origPostMessage.call(window, safeMsg, target);
+          } catch (e) {}
+        }
+      };
+    })();
+    </script>
+
     <!-- Preconnect CDNs de Rastreamento (Aceleração DNS + TLS para redes 3G/4G/5G) -->
     <link rel="preconnect" href="https://connect.facebook.net" crossorigin />
     <link rel="preconnect" href="https://cdn.utmify.com.br" crossorigin />
