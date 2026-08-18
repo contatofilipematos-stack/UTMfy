@@ -18,10 +18,10 @@ const CUTE_PRAYING_KIDS_BLUE = "/src/assets/images/cute_praying_kids_blue_178171
 const KIDS_PRAYING_PATH = "/src/assets/images/kids_praying_watercolor_1781714046303.jpg";
 
 // New high-converting bonus booklets
-const BONUS_MISSA_PATH = "https://iili.io/Cxw4imP.png";
-const BONUS_DEC_PATH = "https://iili.io/Cxw4QhF.png";
-const BONUS_NS_PATH = "https://iili.io/Cxw4ZLg.png";
-const BONUS_APARECIDA_PATH = "https://iili.io/Cxw4LI1.png";
+const BONUS_MISSA_PATH = "https://iili.io/CLIXHHg.md.png";
+const BONUS_DEC_PATH = "https://iili.io/CLIOSix.md.png";
+const BONUS_NS_PATH = "https://iili.io/CLIUSig.md.png";
+const BONUS_APARECIDA_PATH = "https://iili.io/CLItatf.md.png";
 
 const productsList: Product[] = [
   {
@@ -30,7 +30,7 @@ const productsList: Product[] = [
     badge: 'Acceso Vitalicio',
     imageUrl: 'https://iili.io/CUEAZSn.md.jpg',
     price: 7.00,
-    originalPrice: 19.00,
+    originalPrice: 17.00,
     description: 'Acceso vitalicio al librito principal de oraciones ilustradas.',
     features: [
       'Librito de Oraciones Católicas (Principal)',
@@ -520,9 +520,16 @@ export default function App() {
 
           </header>
 
-          {/* VSL SECTION */}
-          <section className="px-5 mb-6 relative z-10">
-            <VSLPlayer />
+          {/* HERO MOCKUP INSTEAD OF FIRST VSL */}
+          <section className="px-4 sm:px-5 mb-6 relative z-10">
+            <div className="w-full max-w-sm sm:max-w-md mx-auto flex items-center justify-center">
+              <img 
+                src="https://iili.io/CLzZgDv.md.png" 
+                alt="Mockup Librito de Oraciones Católicas" 
+                className="w-full h-auto object-contain drop-shadow-[0_16px_36px_rgba(0,0,0,0.12)] rounded-2xl hover:scale-[1.01] transition-transform duration-300"
+                referrerPolicy="no-referrer"
+              />
+            </div>
           </section>
 
           {/* DYNAMIC COMPACT HERO CALL TO ACTION (CTA) */}
@@ -749,7 +756,7 @@ export default function App() {
           </section>
 
           {/* REAL CONFIDENCE TESTIMONIALS AND PARENT LOVE (Social Proof) */}
-          <section id="depoimentos" className="px-5 py-6 bg-white">
+          <section id="depoimentos" className="px-5 py-10 bg-white">
             <Testimonials />
           </section>
 
@@ -812,13 +819,11 @@ export default function App() {
                       )}
 
                       {/* Pricing */}
-                      <div className="text-center font-heading mt-7 mb-6 select-none">
-                        {isPremium && (
-                           <div className="text-stone-500 font-bold text-lg mb-1">
-                              De <span className="line-through">$ {product.originalPrice.toFixed(2).replace('.', ',')}</span> por solo
-                           </div>
-                        )}
-                        <div className="mt-4 mb-2 flex items-baseline justify-center gap-0.5 text-[#00a85a]">
+                      <div className="text-center font-heading mt-6 mb-6 select-none">
+                        <div className="text-stone-500 font-bold text-base sm:text-lg mb-1">
+                          De <span className="line-through text-stone-400 font-semibold">$ {product.originalPrice.toFixed(2).replace('.', ',')}</span> por solo
+                        </div>
+                        <div className="mt-2 mb-2 flex items-baseline justify-center gap-0.5 text-[#00a85a]">
                           <span className="text-3xl font-black">$</span>
                           <span className="text-6xl font-black">{product.price.toFixed(0)}</span>
                           <span className="text-3xl font-black">,00</span>

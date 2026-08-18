@@ -9,12 +9,12 @@ export const BOOKLET_PAGES = [
   {
     id: 2,
     alt: 'Página del Librito de Oraciones 2',
-    url: 'https://iili.io/Csb8Ywx.md.png',
+    url: 'https://iili.io/CLIoacX.md.jpg',
   },
   {
     id: 3,
     alt: 'Página del Librito de Oraciones 3',
-    url: 'https://iili.io/Csb8aZQ.md.png',
+    url: 'https://iili.io/CLIILJ9.md.jpg',
   },
   {
     id: 4,
@@ -24,7 +24,7 @@ export const BOOKLET_PAGES = [
   {
     id: 5,
     alt: 'Página del Librito de Oraciones 5',
-    url: 'https://iili.io/Csb8A8u.md.png',
+    url: 'https://iili.io/CLzppPR.md.jpg',
   },
 ];
 
@@ -61,15 +61,17 @@ export const BookletCarousel: React.FC = () => {
           {BOOKLET_PAGES.map((page, idx) => (
             <div 
               key={page.id} 
-              className="w-full flex-shrink-0 flex items-center justify-center p-1.5 sm:p-2 bg-white"
+              className="w-full flex-shrink-0 flex items-center justify-center bg-white"
             >
-              <img
-                src={page.url}
-                alt={page.alt}
-                className="w-full h-auto max-h-[520px] object-contain block rounded-xl"
-                loading={idx === 0 ? "eager" : "lazy"}
-                referrerPolicy="no-referrer"
-              />
+              <div className="w-full aspect-[3/4] relative overflow-hidden rounded-2xl flex items-center justify-center bg-white">
+                <img
+                  src={page.url}
+                  alt={page.alt}
+                  className="w-full h-full object-cover block"
+                  loading={idx === 0 ? "eager" : "lazy"}
+                  referrerPolicy="no-referrer"
+                />
+              </div>
             </div>
           ))}
         </div>
