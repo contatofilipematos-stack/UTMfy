@@ -38,7 +38,7 @@ const productsList: Product[] = [
       'PDFs listos para impresión A4 de alta definición'
     ],
     ctaText: 'Quiero el Material Básico',
-    checkoutUrl: 'https://pay.hotmart.com/J106560699Q?bid=1786985879514'
+    checkoutUrl: 'https://pay.hotmart.com/J106560699Q?off=888tf7rt&checkoutMode=10'
   },
   {
     id: 'completo',
